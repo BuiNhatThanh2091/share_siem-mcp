@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { traceCache } from './src/trace.mjs';
 import { preview } from './src/cases.mjs';
-import { REQUIRED_CLOSE_TASKS } from '../soc-mcp-lite-next/src/close-plan.mjs';
+import { REQUIRED_CLOSE_TASKS } from './vendor/soc-mcp-lite-next/src/close-plan.mjs';
 
 test('reuse matching reads only, isolate workloads, expire and refresh',async()=>{
   let time = 100;

@@ -1,10 +1,12 @@
 import { chromium } from 'playwright';
 import { mkdirSync, writeFileSync, renameSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
 import { protect, sites } from './session.mjs';
 
-mkdirSync('data', { recursive: true });
-const browser = await chromium.launchPersistentContext(resolve('data/profile'), {
+const dataDir = fileURLToPath(new URL('../data', import.meta.url));
+mkdirSync(dataDir, { recursive: true });
+const browser = await chromium.launchPersistentContext(join(dataDir, 'profile'), {
   channel: 'msedge', headless: false, viewport: null
 });
 let previous = '';
@@ -13,8 +15,8 @@ async function save() {
     cookie.domain.endsWith('.your-domain.example.com') || cookie.domain === 'your-domain.example.com');
   const value = JSON.stringify(cookies);
   if (cookies.length && previous !== value) {
-    writeFileSync('data/session.tmp', protect(value));
-    renameSync('data/session.tmp', 'data/session.bin');
+    writeFileSync(join(dataDir, 'session.tmp'), protect(value));
+    renameSync(join(dataDir, 'session.tmp'), join(dataDir, 'session.bin'));
     previous = value;
   }
 }

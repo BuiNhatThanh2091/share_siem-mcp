@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loginTabs,platform,classify} from './src/login-flow.mjs';
-const origin='https://10.10.16.16';
+const origin='https://qradar-internal.your-domain.example.com';
 const login=origin+'/console/logon.jsp';
 const app=origin+'/console/qradar/jsp/QRadar.jsp';
 function page(url,events){
@@ -59,7 +59,7 @@ const ok={ready:true,focused:true};
 for(const [name,start,end] of [
  ['ELK',yourplatform,dashboard],
  ['QRadar',login,app],
- ['XSIAM',sso,'https://ocb-xdr.xdr.sg.paloaltonetworks.com/issues'],
+ ['XSIAM',sso,'https://your-xsiam.xdr.sg.paloaltonetworks.com/issues'],
  ['TheHive','https://sirpmain.your-domain.example.com/index.html#!/login','https://sirpmain.your-domain.example.com/index.html#!/cases']
 ]){
  test(name+' hides independently of stale logins and only once',()=>{

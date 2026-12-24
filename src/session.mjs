@@ -1,5 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+const sessionFile = fileURLToPath(new URL('../data/session.bin', import.meta.url));
 export const sites = {
   qr: 'https://qradar-aeon.your-domain.example.com/console/qradar/jsp/QRadar.jsp',
   elk: 'https://bms.your-domain.example.com/s/bms/app/security/alerts'
@@ -14,7 +16,7 @@ function crypt(input, action) {
 }
 export const protect = input => crypt(input,'Protect');
 export function cookies() {
-  try { return JSON.parse(crypt(readFileSync('data/session.bin'),'Unprotect').toString()); }
+  try { return JSON.parse(crypt(readFileSync(sessionFile),'Unprotect').toString()); }
   catch { throw Error('LOGIN_REQUIRED: npm run login'); }
 }
 export const unprotect = input => crypt(input,'Unprotect');

@@ -8,7 +8,7 @@ const elastic = new Set(['https://ssd.your-domain.example.com', 'https://bms.you
 const qradar = new Set(['https://qradar-aeon.your-domain.example.com', 'https://qradar-vdsc.your-domain.example.com']);
 const alerts = '/app/security/alerts';
 const captures = new Map();
-const xsiamOrigin='https://ocb-xdr.xdr.sg.paloaltonetworks.com';
+const xsiamOrigin='https://your-xsiam.xdr.sg.paloaltonetworks.com';
 let xsiamHeaders;
 chrome.webRequest.onBeforeSendHeaders.addListener(({requestHeaders})=>{
   const names=['x-csrf-token','x-xsrf-token','x-requested-with','version','timezone','timeoffset'];

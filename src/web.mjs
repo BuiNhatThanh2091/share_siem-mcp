@@ -1,7 +1,7 @@
 import {xsiamGrid} from '../edge-extension/xsiamGrid.mjs';
 import {extensionCommand} from './extension-bridge.mjs';
 import {withPages} from './cases.mjs';
-import {collectGridInventory} from '../../soc-mcp-lite-next/src/xsiam-issue-inventory.mjs';
+import {collectGridInventory} from '../vendor/soc-mcp-lite-next/src/xsiam-issue-inventory.mjs';
 import {setTimeout as wait} from 'node:timers/promises';
 
 function compact(d,id){
@@ -19,7 +19,7 @@ async function grid(p){
 }
 export async function issues({limit=10,offset=0,fullScan=false,refresh=false,windowMinutes,asOf,browserSource}={}){
  const read=async pages=>{
- const p=pages.find(t=>/^https:\/\/ocb-xdr\.xdr\.sg\.paloaltonetworks\.com\/issues\/?(?:[?#]|$)/.test(t.url()));
+ const p=pages.find(t=>/^https:\/\/your-xsiam\.xdr\.sg\.paloaltonetworks\.com\/issues\/?(?:[?#]|$)/.test(t.url()));
  if(!p)throw Error('ISSUES_TAB_REQUIRED');
  const before=await grid(p),url=p.url();
  if(refresh){

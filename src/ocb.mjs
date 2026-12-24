@@ -2,8 +2,8 @@ import {xsiamStream} from '../edge-extension/xsiamStream.mjs';
 import {extensionCommand} from './extension-bridge.mjs';
 import {hidden} from './hidden.mjs';
 import {withPages} from './cases.mjs';
-import {transformXsiamQueryWithTimeRange} from '../../soc-mcp-lite-next/src/xsiam-query-ui.mjs';
-const origin='https://ocb-xdr.xdr.sg.paloaltonetworks.com';
+import {transformXsiamQueryWithTimeRange} from '../vendor/soc-mcp-lite-next/src/xsiam-query-ui.mjs';
+const origin='https://your-xsiam.xdr.sg.paloaltonetworks.com';
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function session(fn,browserSource){
  if(browserSource==='edge_extension'){

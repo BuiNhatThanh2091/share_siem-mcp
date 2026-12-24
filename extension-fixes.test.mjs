@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {registerHooks} from 'node:module';
 
+const srcPrefix = new URL('./src/', import.meta.url).href;
 // Register module hooks in isolated dynamic imports so mocks apply cleanly without cache collisions.
 function withMocks(replacements, fn) {
   const hooks = registerHooks({
@@ -14,7 +15,7 @@ function withMocks(replacements, fn) {
     },
     resolve(specifier, ctx, next) {
       const resolved = next(specifier, ctx);
-      if (resolved.url.includes('-mcp/src/') && !resolved.url.includes('?')) {
+      if (resolved.url.startsWith(srcPrefix) && !resolved.url.includes('?')) {
         return {...resolved, url: resolved.url + '?mock=' + globalThis.__mockEpoch};
       }
       return resolved;

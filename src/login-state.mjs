@@ -1,7 +1,7 @@
 export const gateway=u=>u.protocol==='https:'&&u.hostname.endsWith('.your-domain.example.com');
 export function managed(u){
- return gateway(u)||u.origin==='https://10.10.16.16'||
-   u.hostname==='ocb-xdr.xdr.sg.paloaltonetworks.com'||u.hostname==='sso.paloaltonetworks.com';
+ return gateway(u)||u.origin==='https://qradar-internal.your-domain.example.com'||
+   u.hostname==='your-xsiam.xdr.sg.paloaltonetworks.com'||u.hostname==='sso.paloaltonetworks.com';
 }
 export function loginUrl(u){
  return /(?:^|[\/#.!_-])(?:login|logon|signin|sign-in|authenticate|sso|saml2?)(?:$|[\/.?#_-])/i.test(u.pathname+u.hash.split('?')[0])
@@ -12,7 +12,7 @@ export function appUrl(u){
  return (/^\/(?:s\/[\w-]+\/)?app\//.test(u.pathname)||
  /^\/console\/qradar\/jsp\/QRadar\.jsp$/.test(u.pathname)||
  /^\/index\.html$/.test(u.pathname)&&/^#!\/(case|alert|dashboard|task|observable)/.test(u.hash)||
- u.hostname==='ocb-xdr.xdr.sg.paloaltonetworks.com'&&u.pathname!=='/');
+ u.hostname==='your-xsiam.xdr.sg.paloaltonetworks.com'&&u.pathname!=='/');
 }
 export async function inspectTab(p){
  const u=new URL(p.url());

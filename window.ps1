@@ -3,7 +3,8 @@ $ErrorActionPreference='Stop'
 $port=Get-NetTCPConnection -LocalPort 43139 -State Listen
 if($port.LocalAddress -ne '127.0.0.1'){throw 'Wrong listener'}
 $edge=Get-CimInstance Win32_Process -Filter "ProcessId=$($port.OwningProcess)"
-$path=(Resolve-Path (Join-Path $PSScriptRoot '../soc-mcp-lite-next/data/siem-discovery/profile')).Path
+$rawProfilePath = if ($env:SIEM_EDGE_PROFILE_DIR) { $env:SIEM_EDGE_PROFILE_DIR } else { Join-Path $PSScriptRoot 'data/profile' }
+$path = [System.IO.Path]::GetFullPath($rawProfilePath)
 if($edge.Name -ne 'msedge.exe' -or !$edge.CommandLine.Contains($path)){throw 'Wrong profile'}
 Add-Type @"
 using System;

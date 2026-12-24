@@ -16,7 +16,7 @@ export async function hidden(tab,fn){
  if(m.id){handlers.get(m.id)?.(m);handlers.delete(m.id);return}
  if(m.method!=='Network.requestWillBeSent')return;
  const req=m.params.request;
- if(!req.url.startsWith('https://ocb-xdr.xdr.sg.paloaltonetworks.com/api/webapp/'))return;
+ if(!req.url.startsWith('https://your-xsiam.xdr.sg.paloaltonetworks.com/api/webapp/'))return;
  const headers=Object.fromEntries(Object.entries(req.headers).map(([k,v])=>[k.toLowerCase(),v]));
  if(headers['x-csrf-token'])ready(headers);
  });
@@ -33,7 +33,7 @@ export async function hidden(tab,fn){
  }finally{clearTimeout(timer);handlers.delete(key)}
  }
  await send('Network.enable');
- await send('Page.navigate',{url:'https://ocb-xdr.xdr.sg.paloaltonetworks.com/dashboard'});
+ await send('Page.navigate',{url:'https://your-xsiam.xdr.sg.paloaltonetworks.com/dashboard'});
  const timer=setTimeout(()=>ready(null),22000);
  const meta=await incoming;
  clearTimeout(timer);

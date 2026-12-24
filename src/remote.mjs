@@ -25,7 +25,7 @@ export async function remote(site,spaceUrl) {
     if(page.isClosed()||page.url().includes('siemInventory='))return false;
     const url = new URL(page.url());
     if(site==='elk'&&spaceUrl)return activeSpace(page.url())===spaceUrl;
-    return (url.origin === origin || (site==='qr' && url.origin==='https://10.10.16.16')) && (site === 'qr' ? url.pathname.endsWith('/QRadar.jsp') : url.pathname.startsWith('/s/bms/app/'));
+    return (url.origin === origin || (site==='qr' && url.origin==='https://qradar-internal.your-domain.example.com')) && (site === 'qr' ? url.pathname.endsWith('/QRadar.jsp') : url.pathname.startsWith('/s/bms/app/'));
   });
   return candidates?.[attempt%candidates.length];
   }

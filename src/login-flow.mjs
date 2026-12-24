@@ -5,9 +5,9 @@ import {sites} from './session.mjs';
 import {setTimeout as sleep} from 'node:timers/promises';
 
 const routes={
- qr:[sites.qr,'https://10.10.16.16/console/qradar/jsp/QRadar.jsp'],
+ qr:[sites.qr,'https://qradar-internal.your-domain.example.com/console/qradar/jsp/QRadar.jsp'],
  elk:[sites.elk],
- ocb:['https://ocb-xdr.xdr.sg.paloaltonetworks.com/issues'],
+ ocb:['https://your-xsiam.xdr.sg.paloaltonetworks.com/issues'],
  hive:['https://sirpmain.your-domain.example.com/index.html#!/cases']
 };
 export function platform(name,args){
@@ -84,7 +84,7 @@ export async function loginTabs(site,force,pages,visibility=windows,pause=sleep,
  if(site==='elk'&&classify(site,p.url())==='app'&&classify(site,p.url(),space)!=='app'&&new URL(p.url()).origin===new URL(space).origin){
    await p.goto(space+'/app/security/alerts',{waitUntil:'domcontentloaded'});
  }
- if(site==='ocb'&&p.url().startsWith('https://ocb-xdr.xdr.sg.paloaltonetworks.com/dashboard')){
+ if(site==='ocb'&&p.url().startsWith('https://your-xsiam.xdr.sg.paloaltonetworks.com/dashboard')){
  await p.goto(routes.ocb[0],{waitUntil:'domcontentloaded'});
  }
  }

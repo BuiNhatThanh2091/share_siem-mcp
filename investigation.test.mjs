@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {makeWorkflow,checkRegular,sop} from './src/workflow.mjs';
 import {routeFor} from './src/investigate.mjs';
-import {verifyFillSource,permitInvestigatedFill} from '../soc-mcp-lite-next/src/investigation-gate.mjs';
+import {verifyFillSource,permitInvestigatedFill} from './vendor/soc-mcp-lite-next/src/investigation-gate.mjs';
 const c={caseId:'123',routeId:'route-123',owner:'u',status:'Open',title:'x',customer:'aeon',description:'',tags:[]};
 const items=['a','b'].map(alertId=>({alertId}));
 const target={caseId:123,customer:'aeon'};

@@ -1,5 +1,7 @@
 $ErrorActionPreference = 'Stop'
-$profilePath = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../soc-mcp-lite-next/data/siem-discovery/profile')).Path
+$rawProfilePath = if ($env:SIEM_EDGE_PROFILE_DIR) { $env:SIEM_EDGE_PROFILE_DIR } else { Join-Path $PSScriptRoot 'data/profile' }
+New-Item -ItemType Directory -Path $rawProfilePath -Force | Out-Null
+$profilePath = (Resolve-Path -LiteralPath $rawProfilePath).Path
 $edgePath = Join-Path ${env:ProgramFiles(x86)} 'Microsoft/Edge/Application/msedge.exe'
 function Get-SiemBrowserStatus {
     $listener = Get-NetTCPConnection -LocalPort 43139 -State Listen -ErrorAction SilentlyContinue

@@ -438,7 +438,7 @@ const detailsMap = {
   // === XSIAM / XQL / Agentic ===
   ISSUES_TAB_REQUIRED: [
     'Không tìm thấy tab XSIAM /issues đang mở.',
-    'Mở đúng trang https://ocb-xdr.xdr.sg.paloaltonetworks.com/issues đã đăng nhập.'
+    'Mở đúng trang https://your-xsiam.xdr.sg.paloaltonetworks.com/issues đã đăng nhập.'
   ],
   ISSUES_FILTER_CHANGED: [
     'Bộ lọc hoặc URL trên tab /issues đã thay đổi giữa lúc đọc/refresh.',

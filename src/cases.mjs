@@ -1,13 +1,13 @@
 import {hspBoard} from '../edge-extension/hspBoard.mjs';
 import {extensionCommand} from './extension-bridge.mjs';
-import {permitInvestigatedFill} from '../../soc-mcp-lite-next/src/investigation-gate.mjs';
+import {permitInvestigatedFill} from '../vendor/soc-mcp-lite-next/src/investigation-gate.mjs';
 import {caseLinks} from './links.mjs';
 import {activeSpace,spaces} from './remote.mjs';
 import {worker as newWorker} from './background.mjs';
 import {edge} from './edge.mjs';
-import { discoverByFiltersApi, batchInspectCases, readCaseAlertInventory } from '../../soc-mcp-lite-next/src/thehive.mjs';
-import { buildTaskPlan, buildSeverityPolicy } from '../../soc-mcp-lite-next/src/close-plan.mjs';
-import { selectAlertSamples } from '../../soc-mcp-lite-next/src/mode-b.mjs';
+import { discoverByFiltersApi, batchInspectCases, readCaseAlertInventory } from '../vendor/soc-mcp-lite-next/src/thehive.mjs';
+import { buildTaskPlan, buildSeverityPolicy } from '../vendor/soc-mcp-lite-next/src/close-plan.mjs';
+import { selectAlertSamples } from '../vendor/soc-mcp-lite-next/src/mode-b.mjs';
 
 const hive = 'https://sirpmain.your-domain.example.com';
 const hsp = 'https://hsp.your-domain.example.com/operations/alerts';
@@ -99,7 +99,7 @@ export function inspectCase({caseId,customer,operation,sameNameSampleSize=1,meta
   });
 }
 
-import {fillDescription,completeRequiredTasks,closeOnly} from '../../soc-mcp-lite-next/src/thehive.mjs';
+import {fillDescription,completeRequiredTasks,closeOnly} from '../vendor/soc-mcp-lite-next/src/thehive.mjs';
 export function searchCases({
   assignee, customer, status = 'Open', tag, title, timeField = 'createdAt',
   from, to, offset = 0, limit = 30,browserSource

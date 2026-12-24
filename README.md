@@ -4,7 +4,8 @@ Bản này đã thay thông tin thật bằng tên giả. **Bạn cần đổi l
 
 | Chuỗi giả | Đổi thành |
 |---|---|
-| `your-domain.example.com` | Domain gateway SIEM của bạn (ví dụ `abc.company.com`). Các subdomain như `sirpmain.`, `hsp.`, `ssd.`, `qradar-vdsc.` ghép phía trước, hãy giữ đúng tên subdomain thực tế của bạn. |
+| `your-domain.example.com` | Domain gateway SIEM của bạn (ví dụ `abc.company.com`). Các subdomain như `sirpmain.`, `hsp.`, `ssd.`, `qradar-vdsc.`, `qradar-internal.` ghép phía trước, hãy giữ đúng tên subdomain thực tế của bạn. |
+| `your-xsiam.xdr.sg.paloaltonetworks.com` | URL tenant Cortex XSIAM của bạn (nếu dùng XSIAM Web). |
 | `your.email@example.com` | Email tài khoản TheHive/HSP của bạn (có trong `edge-extension/hspCase.mjs`). |
 | `YOUR_THEHIVE_NAME` | Tên hiển thị assignee trong TheHive. Có thể đặt biến môi trường `THEHIVE_ASSIGNEE`. |
 | `YOUR_NAME`, `your_name` | Tên của bạn. |
@@ -93,7 +94,7 @@ Máy chủ MCP chạy qua stdio cho các tác vụ SOC. Dự án kết nối Ela
 ## Cài đặt và khởi động
 
 - Dùng Windows và Node.js có hỗ trợ `node:sqlite`.
-- Đặt `soc-mcp-lite-next/` cùng cấp với `siem-mcp/`. Mã nguồn import trực tiếp các module XSIAM và TheHive từ thư mục này. Bản clone riêng của repo cần có thêm phụ thuộc đó.
+- Đã đóng gói sẵn 7 module phụ thuộc từ `soc-mcp-lite-next/src/` vào `vendor/soc-mcp-lite-next/src/` (không cần đặt thư mục `soc-mcp-lite-next/` hoặc đặt tên repo là `siem-mcp` nữa). Profile Edge mặc định dùng `./data/profile` (hoặc đặt `SIEM_EDGE_PROFILE_DIR`). Các tích hợp ngoài tùy chọn: `CS_MCP_HOME` (CrowdStrike) và `Case_mau/` (Mode C).
 - Các công cụ Web dùng profile Edge dành cho SIEM qua CDP tại `127.0.0.1:43139`. Khi cần khôi phục profile, dùng [start-profile.ps1](start-profile.ps1). Mở đúng tab và đăng nhập hệ thống cần dùng.
 - Cấu hình truy cập riêng cho máy qua biến môi trường hoặc `.env` ở thư mục dự án. Với CrowdStrike, có thể đặt `CS_MCP_HOME` trỏ tới thư mục MCP CrowdStrike.
 

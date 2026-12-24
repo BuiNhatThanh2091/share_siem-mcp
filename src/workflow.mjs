@@ -5,13 +5,13 @@ import {randomUUID} from 'node:crypto';
 import {writeHivePlan,inspectCase,withPages,resolveCase,casePriority,assignedToMe} from './cases.mjs';
 import {worker} from './background.mjs';
 import {investigate} from './investigate.mjs';
-import {fillDescription} from '../../soc-mcp-lite-next/src/thehive.mjs';
-import {permitInvestigatedFill} from '../../soc-mcp-lite-next/src/investigation-gate.mjs';
+import {fillDescription} from '../vendor/soc-mcp-lite-next/src/thehive.mjs';
+import {permitInvestigatedFill} from '../vendor/soc-mcp-lite-next/src/investigation-gate.mjs';
 import {readFileSync} from 'node:fs';
 
 const template=readFileSync(new URL('../case-template.txt',import.meta.url),'utf8').trim().replace(/\r/g,'');
 export const sop=()=>({guide:readFileSync(new URL('../INVESTIGATION.md',import.meta.url),'utf8'),template});
-import {validateDescriptionV10V11} from '../../soc-mcp-lite-next/src/mode-b.mjs';
+import {validateDescriptionV10V11} from '../vendor/soc-mcp-lite-next/src/mode-b.mjs';
 const origin='https://sirpmain.your-domain.example.com';
 const fields=['priority','verdict','attack','outcome','impact','risk','next','recommendation','when','what','protection','where','how','who','evidence'];
 const fingerprint=({caseRecord:c,inventory:i})=>JSON.stringify([c.caseId,c.routeId,c.customer,c.owner,c.title,c.status,c.severity,c.tags,c.description,i.alerts.map(a=>hash(a)).sort()]);
