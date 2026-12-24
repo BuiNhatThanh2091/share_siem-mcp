@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<title>Kết nối SIEM MCP</title>
+<form id="pairing">
+  <label>Mã ghép nối <input name="token" type="password" required pattern="[a-f0-9]{64}" autocomplete="off"></label>
+  <button>Lưu</button>
+  <output></output>
+</form>
+
+<h2>Nhận diện tự động</h2><p>Mở Kibana hoặc QRadar trên Edge. Extension nhận diện các tab HTTPS đã mở.</p><h3>Khai báo thủ công (tùy chọn)</h3>
+<form id="site">
+  <label>URL HTTPS <input name="url" type="url" required placeholder="https://siem.example.com"></label>
+  <label>Loại SIEM <select name="platform"><option value="elastic">Elastic / Kibana</option><option value="qradar">QRadar</option></select></label>
+  <button>Lưu máy chủ</button>
+  <output aria-live="polite"></output>
+</form>
+<ul id="sites"></ul>
+<script type="module" src="options.js"></script>
+</html>

@@ -1,0 +1,18 @@
+_Case General INFO_
+- **Mức độ (Priority):** Medium
+- **Tấn công (True/False positive):** Cần thêm thông tin xác minh
+- **Loại tấn công (Attack type):**
+- **Tấn công thành công/thất bại: ** Cần thêm thông tin xác minh
+- **Impact now:** Chưa phát hiện impact vào hệ thống
+- **Future Impact/Risk:**
+- **Nextstep:**
+- **Khuyến nghị cho KH/Recommendation: **
+
+_Case Detail INFO_(4W1H)
+- **Thời gian đầu ghi nhận (When):**
+- **Hành vi ghi nhận (What)**
+- **Trạng thái Protection (Status)(Firewall, AV, DLP, ...):**
+- **Nguồn log (Where):**
+- **Bằng cách nào (How):**
+- **Nhân tố thực hiện (Who):**
+- **Các phân tích thêm (Futher investigate):**
