@@ -10,7 +10,7 @@ Bản này đã thay thông tin thật bằng tên giả. **Bạn cần đổi l
 | `YOUR_NAME`, `your_name` | Tên của bạn. |
 | `tenantcode` / `TENANTCODE` | Mã tenant/khách hàng của bạn (nếu dùng). |
 | `yourplatform` / `YourPlatform` | Tên nền tảng/gateway của bạn. |
-| `C:\path\to\project` | Đường dẫn thư mục dự án trên máy bạn. |
+
 
 **Cấu hình bí mật:** copy `.env.example` thành `.env` rồi điền khóa của bạn (XSIAM, VirusTotal, AbuseIPDB...). Không commit `.env` và thư mục `data/`.
 
