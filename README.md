@@ -58,7 +58,17 @@ Bản này đã thay thông tin thật bằng tên giả. **Bạn cần đổi l
 4. Subdomain mặc định (`bms`, `qradar-aeon`, `qradar-vdsc`, `sirpmain`, `hsp`, `db-hsoc`) là của dự án gốc. Sửa `src/browser-source.mjs`, `src/session.mjs`, `src/cases.mjs`, `src/qr-tenant.mjs` cho khớp hệ thống của bạn.
 5. Ghép Edge Extension: tạo `SIEM_EXTENSION_TOKEN` là chuỗi hex 64 ký tự (`node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`), đặt vào `.env` và trang Options của extension. Nạp thư mục `edge-extension` ở chế độ Developer.
 6. CrowdStrike dùng MCP riêng: đặt `CS_MCP_HOME` trỏ tới thư mục đó (mặc định là đường dẫn tương đối `../../../MCP/CS_MCP/` của máy gốc).
-7. Đặt biến `THEHIVE_ASSIGNEE` thành tên hiển thị thật của bạn trong TheHive.
+7. **Đổi email HSP (bắt buộc nếu dùng HSP).** Trong `edge-extension/hspCase.mjs` (khoảng dòng 118) code so sánh assignee của case với `your.email@example.com`. Nếu khác, mọi thao tác HSP bị chặn với lỗi `HSP_NOT_ASSIGNED_TO_ME`. Thay bằng email tài khoản HSP của bạn, rồi **Reload extension** trong Edge. Đây là chốt an toàn để không đụng vào case của người khác, đừng xóa dòng này.
+8. Đặt biến `THEHIVE_ASSIGNEE` thành tên hiển thị thật của bạn trong TheHive (thay cho `YOUR_THEHIVE_NAME`). Giá trị này dùng để lọc case "của tôi" và kiểm tra điều kiện đóng case, nên không cần sửa code.
+
+### Tóm tắt 3 thứ bắt buộc phải đổi
+| Việc | Ở đâu |
+|---|---|
+| Domain gateway `your-domain.example.com` | Find & Replace toàn thư mục (mục 3) |
+| Email HSP `your.email@example.com` | `edge-extension/hspCase.mjs` (mục 7) |
+| Tên assignee TheHive | `THEHIVE_ASSIGNEE` trong `.env` (mục 8) |
+
+Các chuỗi `tenantcode`, `YOUR_NAME`, `your_name`, `yourplatform` chỉ nằm trong tài liệu, test và câu thông báo, không ảnh hưởng chạy thật.
 
 ### Lỗi đã biết (có cả ở bản gốc)
 - Test `tool-errors explains api_version_required, kql_unsupported and fallbackReason` lỗi (`HUNT_ITEM_REQUIRED_FIELDS`). Lỗi sẵn có của dự án gốc, không ảnh hưởng chạy thật.
